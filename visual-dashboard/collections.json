@@ -1,0 +1,28 @@
+[
+  {
+    "id": "carrosseis-confiaveis",
+    "title": "Carrosseis Confiaveis",
+    "summary": "Pacote para criar artes e carrosseis com narrativa visual, consistencia de marca e validacao das informacoes antes da publicacao.",
+    "agents": [
+      "Carousel Growth Engine",
+      "Visual Storyteller",
+      "Content Creator",
+      "Brand Guardian",
+      "Image Prompt Engineer",
+      "Inclusive Visuals Specialist",
+      "AI Citation Strategist",
+      "Reality Checker"
+    ],
+    "workflow": [
+      "AI Citation Strategist valida as informacoes e o contexto das fontes.",
+      "Content Creator transforma o material validado em mensagem objetiva.",
+      "Visual Storyteller organiza a historia slide a slide.",
+      "Brand Guardian garante consistencia visual e de marca.",
+      "Image Prompt Engineer apoia a criacao das artes.",
+      "Inclusive Visuals Specialist revisa representacao e autenticidade visual.",
+      "Carousel Growth Engine monta o carrossel final.",
+      "Reality Checker faz a validacao final antes de publicar."
+    ],
+    "starter_prompt": "Quero criar um carrossel com informacoes corretas, narrativa forte e artes consistentes. Primeiro valide as informacoes, depois estruture os slides e por fim revise a consistencia visual antes de considerar pronto."
+  }
+]

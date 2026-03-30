@@ -1,4 +1,4 @@
-# macOS
+﻿# macOS
 .DS_Store
 .AppleDouble
 .LSOverride
@@ -63,7 +63,7 @@ notes/
 TODO.md
 NOTES.md
 
-# Generated integration files — run scripts/convert.sh to regenerate locally
+# Generated integration files â€” run scripts/convert.sh to regenerate locally
 # The scripts/ and integrations/*/README.md files ARE committed; only generated
 # agent/skill files are excluded.
 integrations/antigravity/agency-*/
@@ -76,3 +76,14 @@ integrations/windsurf/.windsurfrules
 integrations/openclaw/*
 integrations/qwen/agents/
 !integrations/openclaw/README.md
+
+Agencia.exe
+gateway-err.txt
+gateway-test-err.txt
+gateway-test-out.txt
+*.exe
+
+
+.env
+*.env
+

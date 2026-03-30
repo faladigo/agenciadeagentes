@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+node "d:/programs/Agencia de Agentes/openclaw-gateway/openclaw.mjs" "$@"

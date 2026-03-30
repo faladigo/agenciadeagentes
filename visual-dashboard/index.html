@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Visual da Agency</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Assistente + Agency</p>
+        <h1>Painel Visual</h1>
+        <p class="lede">Uma tela pratica para escolher agentes, montar pedidos e abrir o assistente do jeito certo.</p>
+      </div>
+      <section class="panel corporate-systems">
+        <h2>Central de Aplicacoes</h2>
+        <div class="systems-links">
+
+          <a href="http://localhost:18789" target="_blank" class="system-link">
+            <span class="icon">OC</span>
+            <div class="system-info">
+              <span class="system-name">OpenClaw</span>
+              <span id="status-18789" class="system-status checking">Verificando...</span>
+            </div>
+          </a>
+          <a href="http://localhost:3000" target="_blank" class="system-link">
+            <span class="icon">PW</span>
+            <div class="system-info">
+              <span class="system-name">Pixel World 2D</span>
+              <span id="status-3000" class="system-status checking">Verificando...</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="panel-head">
+          <h2>Status</h2>
+          <button id="refreshStatus" class="ghost-button">Atualizar</button>
+        </div>
+        <div id="statusBox" class="status-box loading">Carregando status...</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Projeto</h2>
+          <button id="pickFolder" class="ghost-button">Escolher pasta</button>
+        </div>
+        <label class="field-label" for="workdirInput">Pasta do projeto</label>
+        <input id="workdirInput" class="text-input" placeholder="Ex: D:\meu-projeto">
+        <p class="hint">Essa e a pasta onde o assistente vai enxergar seus arquivos.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Colecoes prontas</h2>
+        <div id="collectionsList" class="collections-list">
+          <div class="empty-state">Carregando colecoes...</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Busca</h2>
+        <input id="searchInput" class="text-input" placeholder="Buscar agente por nome ou funcao">
+      </section>
+
+      <section class="panel">
+        <h2>Divisoes</h2>
+        <div id="divisionFilters" class="filter-list"></div>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">Uso recomendado</p>
+          <h2>1 agente para executar, 1 agente para validar</h2>
+          <p class="lede">Para tarefas pequenas, escolha um especialista. Para entregas mais serias, finalize com QA usando <strong>Reality Checker</strong>, <strong>Evidence Collector</strong> ou <strong>API Tester</strong>.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="openGuide" class="accent-button">Abrir guia completo</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Monitor de agentes</h2>
+            <p class="lede">Esse painel acompanha os agentes acionados por esta interface visual.</p>
+          </div>
+          <button id="refreshActivity" class="ghost-button">Atualizar monitor</button>
+        </div>
+        <div id="activitySummary" class="activity-summary"></div>
+        <div id="activityList" class="activity-list">
+          <div class="empty-state">Nenhuma atividade registrada ainda.</div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="agents-column">
+          <div class="section-header">
+            <h2>Agentes</h2>
+            <p id="agentsCounter">Carregando...</p>
+          </div>
+          <div id="agentsGrid" class="agents-grid"></div>
+        </section>
+
+        <section class="composer-column">
+          <div class="panel sticky-panel">
+            <div class="panel-head">
+              <h2>Solicitacao</h2>
+              <span id="selectedAgentBadge" class="agent-badge empty">Nenhum agente selecionado</span>
+            </div>
+
+            <label class="field-label" for="requestInput">O que voce quer pedir</label>
+            <textarea id="requestInput" class="text-area" placeholder="Ex: Analise meu projeto e me diga os 3 maiores gargalos de performance."></textarea>
+
+            <div class="quick-prompts">
+              <button class="chip" data-template="Analise esta pasta e me explique o que esta acontecendo aqui de forma simples.">Analisar projeto</button>
+              <button class="chip" data-template="Quebre esta demanda em etapas praticas e me diga por onde comecar.">Quebrar em etapas</button>
+              <button class="chip" data-template="Revise esta entrega e diga o que falta para ficar pronta para producao.">Validar producao</button>
+              <button class="chip" data-template="Monte um plano objetivo de execucao para esta tarefa.">Montar plano</button>
+            </div>
+
+            <div class="button-row">
+              <button id="copyPrompt" class="ghost-button">Copiar prompt</button>
+              <button id="openSession" class="accent-button">Abrir assistente no terminal</button>
+            </div>
+
+            <div class="button-row">
+              <button id="quickQuery" class="secondary-button">Consulta rapida na tela</button>
+            </div>
+
+            <div class="help-box">
+              <h3>Como usar</h3>
+              <ol>
+                <li>Escolha a pasta do seu projeto.</li>
+                <li>Clique em um agente.</li>
+                <li>Escreva seu pedido em linguagem normal.</li>
+                <li>Use <strong>Abrir assistente no terminal</strong> para trabalho real.</li>
+                <li>Use <strong>Consulta rapida na tela</strong> para perguntas objetivas.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-head">
+          <h2>Resposta / retorno</h2>
+          <button id="clearResult" class="ghost-button">Limpar</button>
+        </div>
+        <pre id="resultBox" class="result-box">Selecione um agente para comecar.</pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
